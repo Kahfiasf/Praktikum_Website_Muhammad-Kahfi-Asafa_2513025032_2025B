@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Train Snake 3D — Grafika Komputer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- OVERLAY: Start Screen -->
+    <div id="startScreen" class="overlay">
+      <div class="overlay-box">
+        <div class="logo-track">
+          <span class="track-dot"></span><span class="track-dot"></span
+          ><span class="track-dot"></span> <span class="track-dot"></span
+          ><span class="track-dot"></span>
+        </div>
+        <h1>🚂 TRAIN SNAKE 3D</h1>
+        <p class="subtitle">Grafika Komputer — Three.js Project</p>
+        <div class="controls-grid">
+          <div class="ctrl-item ctrl-dir ctrl-dir-n">
+            <kbd>W</kbd><kbd>↑</kbd> <span>↑ UTARA</span>
+          </div>
+          <div class="ctrl-item ctrl-dir ctrl-dir-s">
+            <kbd>S</kbd><kbd>↓</kbd> <span>↓ SELATAN</span>
+          </div>
+          <div class="ctrl-item ctrl-dir ctrl-dir-w">
+            <kbd>A</kbd><kbd>←</kbd> <span>← BARAT</span>
+          </div>
+          <div class="ctrl-item ctrl-dir ctrl-dir-e">
+            <kbd>D</kbd><kbd>→</kbd> <span>→ TIMUR</span>
+          </div>
+          <div class="ctrl-item"><kbd>Space</kbd> <span>Pause</span></div>
+          <div class="ctrl-item">
+            <span>🖱️ Drag</span> <span>Putar Kamera</span>
+          </div>
+        </div>
+        <button id="btnStart" class="btn-primary">MULAI PERJALANAN</button>
+      </div>
+    </div>
+
+    <!-- OVERLAY: Game Over -->
+    <div id="gameOverScreen" class="overlay hidden">
+      <div class="overlay-box gameover">
+        <h1>💥 TABRAKAN!</h1>
+        <p class="subtitle">Kereta keluar jalur!</p>
+        <div class="score-display">
+          <span>Skor Akhir</span>
+          <span id="finalScore">0</span>
+        </div>
+        <div class="score-display">
+          <span>Panjang Kereta</span>
+          <span id="finalLength">1</span>
+        </div>
+        <button id="btnRestart" class="btn-primary">COBA LAGI</button>
+        <button id="btnHomeFromGameOver" class="btn-secondary">
+          🏠 Kembali ke Home
+        </button>
+      </div>
+    </div>
+
+    <!-- OVERLAY: Pause -->
+    <div id="pauseScreen" class="overlay hidden">
+      <div class="overlay-box">
+        <h1>⏸ PAUSED</h1>
+        <p class="subtitle">Tekan Space untuk melanjutkan</p>
+        <button id="btnResume" class="btn-primary">LANJUTKAN</button>
+        <button id="btnHomeFromPause" class="btn-secondary">
+          🏠 Kembali ke Home
+        </button>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hud-item">
+        <span class="hud-label">SKOR</span>
+        <span class="hud-value" id="scoreDisplay">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">PANJANG</span>
+        <span class="hud-value" id="lengthDisplay">1</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">LEVEL</span>
+        <span class="hud-value" id="levelDisplay">1</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">KECEPATAN</span>
+        <span class="hud-value" id="speedDisplay">LAMBAT</span>
+      </div>
+    </div>
+
+    <!-- Kontrol Tombol HTML (persyaratan interaksi tombol HTML) -->
+    <div id="htmlControls">
+      <button class="ctrl-btn" id="btnCamTop" title="Tampilan Atas">
+        🔝 Atas
+      </button>
+      <button class="ctrl-btn" id="btnCamFollow" title="Kamera Ikuti Kereta">
+        🚂 Ikuti
+      </button>
+      <button class="ctrl-btn" id="btnCamFree" title="Kamera Bebas">
+        🌐 Bebas
+      </button>
+      <button class="ctrl-btn" id="btnSpeedUp" title="Percepat">
+        ⚡ Cepat
+      </button>
+      <button class="ctrl-btn" id="btnSlowDown" title="Perlambat">
+        🐢 Lambat
+      </button>
+      <button class="ctrl-btn" id="btnPause" title="Pause">⏸ Pause</button>
+      <button
+        class="ctrl-btn ctrl-btn-home"
+        id="btnHome"
+        title="Kembali ke Home"
+      >
+        🏠 Home
+      </button>
+    </div>
+
+    <!-- Info hover -->
+    <div id="hoverInfo" class="hidden">
+      <span id="hoverText">Arahkan ke objek</span>
+    </div>
+
+    <!-- Canvas Three.js -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Three.js dari CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
